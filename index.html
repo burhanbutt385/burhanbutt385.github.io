@@ -533,12 +533,11 @@
           </div>
         </div>
 
-        <form id="contact-form" action="https://formsubmit.co/burhanbutt385@gmail.com" method="POST" class="lg:col-span-6 border-[1.5px] border-[#141413] bg-[#FAF7F2] p-6 sm:p-8 shadow-[6px_6px_0px_#141413] space-y-5">
-          <!-- FormSubmit config: AJAX uses _captcha=false + honeypot for spam filtering -->
-          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <input type="hidden" name="_subject" value="New Portfolio Inquiry — Muhammad Burhan Ahmad Butt" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="lg:col-span-6 border-[1.5px] border-[#141413] bg-[#FAF7F2] p-6 sm:p-8 shadow-[6px_6px_0px_#141413] space-y-5">
+          <input type="hidden" name="access_key" value="ac12e964-715d-46ee-92c2-07756964d36f" />
+          <input type="hidden" name="subject" value="New Portfolio Inquiry — Muhammad Burhan Ahmad Butt" />
+          <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div>
             <label for="name" class="block font-mono text-[11px] uppercase tracking-widest text-[#141413] mb-2">Name</label>
@@ -830,8 +829,7 @@
       });
     });
 
-    // shortcut: FormSubmit AJAX uses raw email until user swaps in the activation token emailed on first submission
-    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/burhanbutt385@gmail.com';
+    const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
     const contactForm = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
     const formStatus = document.getElementById('form-status');
@@ -865,30 +863,33 @@
         return;
       }
 
-      if (window.location.protocol === 'file:') {
-        setFormStatus('Form delivery activates once hosted online. Email burhanbutt385@gmail.com directly for now.', true);
-        return;
-      }
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
       formStatus.classList.add('hidden');
 
       try {
+        const payload = Object.assign(Object.fromEntries(new FormData(contactForm)), {
+          name: nameVal,
+          email: emailVal,
+          message: messageVal
+        });
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(contactForm)
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => ({}));
-        const ok = res.ok && (data.success === true || data.success === 'true');
-        if (!ok) {
-          throw new Error(data.message || 'Submission failed');
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || `HTTP ${res.status}`);
         }
         contactForm.reset();
         setFormStatus('Message sent — I will respond shortly.');
         showToast('Message sent — I will respond shortly.');
       } catch (err) {
+        console.error('Contact form error:', err);
         setFormStatus('Could not send right now. Please email burhanbutt385@gmail.com or message on WhatsApp.', true);
         showToast('Send failed — please use email or WhatsApp.', true);
       } finally {
