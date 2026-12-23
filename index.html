@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Burhan Ahmad Butt — Software Engineer &amp; Digital Builder</title>
+  <meta name="description" content="Portfolio of Muhammad Burhan Ahmad Butt — Software Engineer building Python automation pipelines, AI modest fashion workflows, custom web forms, and systems in C++, x86 Assembly, and SWI-Prolog." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muhammad Burhan Ahmad Butt — Software Engineer &amp; Digital Builder" />
+  <meta property="og:description" content="Freelance Python automation, AI fashion workflows, custom web tools, and technical documentation. Open for projects." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Muhammad Burhan Ahmad Butt — Software Engineer &amp; Digital Builder" />
+  <meta name="twitter:description" content="Freelance Python automation, AI fashion workflows, custom web tools, and technical documentation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='10' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23F4EFE6'%3EM%3C/text%3E%3Ccircle cx='50' cy='43' r='5' fill='%23C84B31'/%3E%3C/svg%3E" />
+  <!-- shortcut: Tailwind Play CDN compiles CSS in-browser (~300KB JS); swap for pre-compiled CSS when optimizing mobile load speed -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Space Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#F4EFE6',
+            paperAlt: '#ECE5D8',
+            ink: '#141413',
+            taupe: '#5C564D',
+            rule: '#D6CEBF',
+            vermilion: '#C84B31',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --paper: #F4EFE6;
+      --paper-alt: #ECE5D8;
+      --ink: #141413;
+      --taupe: #5C564D;
+      --rule: #D6CEBF;
+      --vermilion: #C84B31;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Tactile hard flat offset shadows (zero blur) */
+    .btn-hard {
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-hard:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .btn-hard:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-hard:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .card-hard {
+      border: 1.5px solid var(--ink);
+      background-color: #FAF7F2;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card-hard:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0px var(--ink);
+      background-color: #FFFFFF;
+    }
+
+    /* Dossier framed card */
+    .dossier-box {
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      background-color: #FAF7F2;
+    }
+
+    /* Sharp underline links */
+    .editorial-link {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--vermilion);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--paper);
+      background-color: var(--vermilion);
+      text-decoration-color: var(--vermilion);
+    }
+
+    /* Filter tabs */
+    .filter-tab {
+      position: relative;
+      padding: 0.4rem 0;
+      color: var(--taupe);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--vermilion);
+    }
+
+    /* Continuous horizontal marquee ticker */
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      animation: marquee-scroll 28s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track {
+        animation: none;
+      }
+    }
+
+    /* Enforce sharp architectural corners */
+    input, textarea, select, button, a, div, section {
+      border-radius: 0px;
+    }
+
+    .toast-error {
+      background-color: var(--vermilion);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Staggered desktop rhythm for even project cards */
+    @media (min-width: 768px) {
+      .project-card-stagger {
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#C84B31] selection:text-[#F4EFE6]">
+
+  <!-- 1. Minimal Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#F4EFE6] border-b-[1.5px] border-[#141413]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#141413] hover:text-[#C84B31] transition-colors">
+        M.B.A.B<span class="text-[#C84B31]">.</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-[#141413]">
+        <a href="#services" class="hover:text-[#C84B31] transition-colors">Services</a>
+        <a href="#work" class="hover:text-[#C84B31] transition-colors">Works</a>
+        <a href="#background" class="hover:text-[#C84B31] transition-colors">Background</a>
+        <a href="#contact" class="px-3.5 py-2 border border-[#141413] hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden px-3 py-1.5 font-mono text-xs uppercase tracking-wider border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors">
+        Menu
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-[1.5px] border-[#141413] bg-[#F4EFE6]">
+      <div class="px-5 py-4 flex flex-col divide-y divide-[#D6CEBF] font-mono text-xs uppercase tracking-widest">
+        <a href="#services" class="py-3 text-[#141413] hover:text-[#C84B31] mobile-link">01 / Services</a>
+        <a href="#work" class="py-3 text-[#141413] hover:text-[#C84B31] mobile-link">02 / Selected Works</a>
+        <a href="#background" class="py-3 text-[#141413] hover:text-[#C84B31] mobile-link">03 / Background</a>
+        <a href="#contact" class="py-3 text-[#C84B31] font-semibold mobile-link">04 / Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. Dramatic Editorial Hero -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Display Headline & CTAs -->
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5C564D] mb-6 border-b border-[#141413] pb-1.5">
+            <span>Issue 01</span>
+            <span>/</span>
+            <span>Portfolio &amp; Index</span>
+            <span>/</span>
+            <span id="hero-year">2026</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.6rem] font-semibold tracking-tight leading-[1.02] text-[#141413]">
+            Software Engineer <br class="hidden sm:inline" />
+            <span class="italic font-normal text-[#C84B31]">&amp; Digital</span> Builder.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-[#5C564D] leading-relaxed max-w-2xl">
+            I am <span class="text-[#141413] font-medium">Muhammad Burhan Ahmad Butt</span> — building practical Python automation pipelines, fabric-accurate AI fashion workflows, custom web tools, and low-level systems in C++, x86 Assembly, and SWI-Prolog.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#work" class="btn-hard px-6 py-3 bg-[#C84B31] text-[#F4EFE6] font-mono text-xs uppercase tracking-widest font-semibold">
+              Explore Works &darr;
+            </a>
+            <a href="#contact" class="btn-hard px-6 py-3 bg-[#FAF7F2] text-[#141413] font-mono text-xs uppercase tracking-widest font-semibold hover:bg-[#141413] hover:text-[#F4EFE6]">
+              Start a Project
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Typographic Colophon / Quick Dossier -->
+        <aside class="lg:col-span-4 w-full">
+          <div class="dossier-box">
+            <div class="bg-[#141413] text-[#F4EFE6] px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest">
+              <span>Colophon / Dossier</span>
+              <span class="text-[#C84B31]">No. 01</span>
+            </div>
+
+            <div class="divide-y divide-[#D6CEBF] text-sm">
+              <div class="p-4 flex justify-between items-baseline gap-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#5C564D]">Name</span>
+                <span class="font-medium text-[#141413] text-right">M. Burhan Ahmad Butt</span>
+              </div>
+              <div class="p-4 flex justify-between items-baseline gap-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#5C564D]">Education</span>
+                <span class="font-medium text-[#141413] text-right">UET KSK '29 (BS SE)</span>
+              </div>
+              <div class="p-4 flex justify-between items-baseline gap-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#5C564D]">Standing</span>
+                <span class="font-mono font-semibold text-[#C84B31]">3.63 CGPA</span>
+              </div>
+              <div class="p-4 flex justify-between items-baseline gap-4">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#5C564D]">Based In</span>
+                <span class="font-medium text-[#141413] text-right">Lahore &amp; Gujranwala, PK</span>
+              </div>
+              <div class="p-4 flex justify-between items-baseline gap-4 bg-[#ECE5D8]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#5C564D]">Status</span>
+                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#141413]">
+                  [ Available for Freelance ]
+                </span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- 3. Solid Dark Ticker / Marquee Band -->
+    <div class="bg-[#141413] text-[#F4EFE6] border-y-[1.5px] border-[#141413] py-3.5 marquee-wrapper select-none" aria-hidden="true">
+      <div class="marquee-track font-mono text-xs sm:text-sm uppercase tracking-[0.2em]">
+        <span class="mx-6">Python Automation</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">AI Fashion Workflows</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">Full-Stack Web</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">SRS &amp; UML</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">C++ (No STL)</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">Packet Tracer</span>
+        <span class="text-[#C84B31]">*</span>
+        <!-- Duplicated for seamless continuous scroll -->
+        <span class="mx-6">Python Automation</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">AI Fashion Workflows</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">Full-Stack Web</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">SRS &amp; UML</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">C++ (No STL)</span>
+        <span class="text-[#C84B31]">*</span>
+        <span class="mx-6">Packet Tracer</span>
+        <span class="text-[#C84B31]">*</span>
+      </div>
+    </div>
+
+    <!-- 4. Full-Bleed Inverted Dark Section: Services / What I Do -->
+    <section id="services" class="scroll-mt-16 bg-[#141413] text-[#F4EFE6] py-20 sm:py-28 border-b-[1.5px] border-[#141413]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#3A3834]">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C84B31] mb-3">Section I &mdash; What I Do</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#F4EFE6]">
+              Freelance <span class="italic font-normal text-[#C84B31]">Services</span>
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-[#B8B1A5] max-w-sm leading-relaxed">
+            Available for fixed-scope Fiverr gigs, Upwork contracts, technical prototyping, and 1-on-1 debugging sessions.
+          </p>
+        </div>
+
+        <div class="divide-y divide-[#3A3834]">
+          <!-- Service 01 -->
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group">
+            <div class="md:col-span-2 font-serif italic text-4xl sm:text-5xl text-[#C84B31] leading-none">
+              01
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-serif text-2xl font-medium text-[#F4EFE6] group-hover:text-[#C84B31] transition-colors">
+                AI Fashion Model Workflows
+              </h3>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#B8B1A5] mt-2">
+                Fiverr / E-Commerce Catalog
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <p class="text-sm sm:text-[15px] text-[#D6CEBF] leading-relaxed">
+                Structured mannequin and abaya-to-model conversion workflows producing realistic human fashion shots while preserving exact fabric color, weave, and drape texture.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group">
+            <div class="md:col-span-2 font-serif italic text-4xl sm:text-5xl text-[#C84B31] leading-none">
+              02
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-serif text-2xl font-medium text-[#F4EFE6] group-hover:text-[#C84B31] transition-colors">
+                Faceless YouTube &amp; Video Automation
+              </h3>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#B8B1A5] mt-2">
+                Upwork / Python Pipelines
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <p class="text-sm sm:text-[15px] text-[#D6CEBF] leading-relaxed">
+                End-to-end automated video engines built with Python, YouTube Data API v3, Edge-TTS voiceovers, and Faster-Whisper timestamped captioning for Shorts and Reels.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group">
+            <div class="md:col-span-2 font-serif italic text-4xl sm:text-5xl text-[#C84B31] leading-none">
+              03
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-serif text-2xl font-medium text-[#F4EFE6] group-hover:text-[#C84B31] transition-colors">
+                Custom Web Forms &amp; Sheets Automation
+              </h3>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#B8B1A5] mt-2">
+                Apps Script / Intake Tools
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <p class="text-sm sm:text-[15px] text-[#D6CEBF] leading-relaxed">
+                Zero-SaaS custom registration and intake web forms featuring locked prefixes, strict validation, real-time duplicate prevention, and Google Apps Script + Sheets backends.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service 04 -->
+          <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group">
+            <div class="md:col-span-2 font-serif italic text-4xl sm:text-5xl text-[#C84B31] leading-none">
+              04
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-serif text-2xl font-medium text-[#F4EFE6] group-hover:text-[#C84B31] transition-colors">
+                Technical Docs, UML &amp; Niche CS
+              </h3>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#B8B1A5] mt-2">
+                Architecture / Debugging / Tutoring
+              </p>
+            </div>
+            <div class="md:col-span-6">
+              <p class="text-sm sm:text-[15px] text-[#D6CEBF] leading-relaxed">
+                Client-ready SRS reports, Mermaid diagrams, Cisco Packet Tracer network topologies, C++ systems without STL, 32-bit x86 MASM Assembly, and SWI-Prolog rule engines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selected Works / Portfolio Grid -->
+    <section id="work" class="scroll-mt-16 max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-b-[1.5px] border-[#141413]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C84B31] mb-3">Section II &mdash; Archive</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#141413]">
+            Selected <span class="italic font-normal">Works</span>
+          </h2>
+        </div>
+
+        <!-- Sharp Underline Filter Tabs -->
+        <div id="project-filters" role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-6 font-mono text-xs uppercase tracking-widest border-b border-[#D6CEBF] md:border-b-0">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-tab active">All</button>
+          <button type="button" data-filter="ai" aria-pressed="false" class="filter-tab">Automation &amp; AI</button>
+          <button type="button" data-filter="web" aria-pressed="false" class="filter-tab">Web &amp; Apps</button>
+          <button type="button" data-filter="systems" aria-pressed="false" class="filter-tab">Systems &amp; Docs</button>
+        </div>
+      </div>
+
+      <!-- Asymmetric Staggered Project Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start"></div>
+    </section>
+
+    <!-- 6. Editorial Timeline / Background -->
+    <section id="background" class="scroll-mt-16 max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-b-[1.5px] border-[#141413]">
+      <div class="mb-12">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C84B31] mb-3">Section III &mdash; Dossier</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#141413]">
+          Experience &amp; <span class="italic font-normal">Education</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t-[1.5px] border-[#141413]">
+
+        <!-- Left Column: Education & Experience -->
+        <div class="md:pr-10 py-8 border-b md:border-b-0 md:border-r border-[#D6CEBF] space-y-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#C84B31] mb-2">Education &middot; 2025 &ndash; 2029</p>
+            <h3 class="font-serif text-2xl font-medium text-[#141413]">B.Sc. Software Engineering</h3>
+            <p class="text-sm text-[#5C564D] mt-1">University of Engineering and Technology (UET) New Campus, Kala Shah Kaku</p>
+            <p class="font-mono text-xs font-semibold text-[#141413] mt-3 inline-block px-2.5 py-1 border border-[#141413] bg-[#ECE5D8]">
+              CGPA 3.63 / 4.00
+            </p>
+          </div>
+
+          <div class="pt-8 border-t border-[#D6CEBF]">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#C84B31] mb-2">Experience &middot; 4 Years</p>
+            <h3 class="font-serif text-2xl font-medium text-[#141413]">Operations Manager</h3>
+            <p class="text-sm text-[#5C564D] mt-1">Family Arcade Franchises</p>
+            <p class="text-sm text-[#5C564D] leading-relaxed mt-3">
+              Directed daily operations, floor staff coordination, machine troubleshooting, and technical system management including RTP configuration across arcade hardware.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Events, Programs & Achievements -->
+        <div class="md:pl-10 py-8">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-[#C84B31] mb-5">Events, Programs &amp; Achievements</p>
+          <ul class="divide-y divide-[#D6CEBF]">
+            <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif text-lg font-medium text-[#141413]">DevFest Pakistan 2026 &amp; Buildathon '26</span>
+              <span class="font-mono text-[11px] uppercase text-[#5C564D]">Participant</span>
+            </li>
+            <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif text-lg font-medium text-[#141413]">Microsoft DP-800 SQL AI Study Group</span>
+              <span class="font-mono text-[11px] uppercase text-[#5C564D]">Member</span>
+            </li>
+            <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif text-lg font-medium text-[#141413]">Route Relay</span>
+              <span class="font-mono text-[11px] uppercase text-[#5C564D]">5-Day Project</span>
+            </li>
+            <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <span class="font-serif text-lg font-medium text-[#141413]">Gamathon 4.0 &mdash; Tekken 7</span>
+              <span class="font-mono text-[11px] uppercase text-[#5C564D]">Competitor</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="scroll-mt-16 max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <div class="lg:col-span-6">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C84B31] mb-4">Section IV &mdash; Dispatch</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-tight leading-[1.06] text-[#141413] mb-6">
+            Have a project in mind? <br />
+            <span class="italic font-normal text-[#C84B31]">Let's build it.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#5C564D] leading-relaxed max-w-md mb-8">
+            Open to freelance builds, automation pipelines, SRS/UML documentation, and technical tutoring. Reach out directly below.
+          </p>
+
+          <div class="space-y-3 font-mono text-xs uppercase tracking-wider">
+            <div><a href="mailto:burhanbutt385@gmail.com" class="editorial-link">Email &mdash; <span class="normal-case">burhanbutt385@gmail.com</span></a></div>
+            <div><a href="tel:+923239291778" class="editorial-link">Phone &mdash; +92 323 9291778</a></div>
+            <div><a href="https://wa.me/923239291778" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp &mdash; +92 323 9291778</a></div>
+            <div><a href="https://www.fiverr.com/burhanbutt628" target="_blank" rel="noopener noreferrer" class="editorial-link">Fiverr &mdash; <span class="normal-case">@burhanbutt628</span></a></div>
+            <div class="text-[#5C564D]">Location &mdash; Lahore / Gujranwala, Pakistan</div>
+            <div class="flex flex-wrap gap-x-6 gap-y-3 pt-2">
+              <a href="https://github.com/burhanbutt385" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub</a>
+              <a href="https://www.linkedin.com/in/muhammad-burhan-butt-4511a6390/" target="_blank" rel="noopener noreferrer" class="editorial-link">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" action="https://formsubmit.co/burhanbutt385@gmail.com" method="POST" class="lg:col-span-6 border-[1.5px] border-[#141413] bg-[#FAF7F2] p-6 sm:p-8 shadow-[6px_6px_0px_#141413] space-y-5">
+          <!-- FormSubmit config: AJAX uses _captcha=false + honeypot for spam filtering -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New Portfolio Inquiry — Muhammad Burhan Ahmad Butt" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <div>
+            <label for="name" class="block font-mono text-[11px] uppercase tracking-widest text-[#141413] mb-2">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your full name" class="w-full px-3.5 py-2.5 bg-[#F4EFE6] border border-[#141413] text-[#141413] text-sm placeholder-[#8A8275] focus:outline-none focus:border-[#C84B31] focus:bg-white" />
+          </div>
+          <div>
+            <label for="email" class="block font-mono text-[11px] uppercase tracking-widest text-[#141413] mb-2">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 bg-[#F4EFE6] border border-[#141413] text-[#141413] text-sm placeholder-[#8A8275] focus:outline-none focus:border-[#C84B31] focus:bg-white" />
+          </div>
+          <div>
+            <label for="message" class="block font-mono text-[11px] uppercase tracking-widest text-[#141413] mb-2">Project Brief</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell me about what you're building, timeline, or question..." class="w-full px-3.5 py-2.5 bg-[#F4EFE6] border border-[#141413] text-[#141413] text-sm placeholder-[#8A8275] focus:outline-none focus:border-[#C84B31] focus:bg-white resize-y"></textarea>
+          </div>
+          <button id="submit-btn" type="submit" class="btn-hard w-full py-3 bg-[#C84B31] text-[#F4EFE6] font-mono text-xs uppercase tracking-widest font-semibold hover:bg-[#141413]">
+            Send Message &rarr;
+          </button>
+          <p id="form-status" role="status" aria-live="polite" class="hidden font-mono text-xs leading-relaxed pt-1"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. Minimalist Colophon Footer -->
+  <footer class="border-t-[1.5px] border-[#141413] bg-[#ECE5D8]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-[#5C564D]">
+      <span>&copy; <span id="year"></span> Muhammad Burhan Ahmad Butt</span>
+      <span>Set in Fraunces, Space Grotesk &amp; JetBrains Mono</span>
+      <span>Lahore / Gujranwala, Pakistan</span>
+    </div>
+  </footer>
+
+  <!-- Sharp-Bordered Project Detail Modal -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#141413]/75">
+    <div class="bg-[#F4EFE6] border-[1.5px] border-[#141413] shadow-[8px_8px_0px_#C84B31] max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-[#D6CEBF] pb-4 mb-5">
+        <div>
+          <span id="modal-index" class="font-serif italic text-3xl text-[#C84B31] leading-none block mb-1"></span>
+          <p id="modal-category" class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C564D]"></p>
+        </div>
+        <button id="close-modal" type="button" aria-label="Close modal" class="px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest border border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors">
+          Close [ESC]
+        </button>
+      </div>
+
+      <h3 id="modal-title" class="font-serif text-3xl font-semibold text-[#141413] leading-tight mb-4"></h3>
+      <p id="modal-description" class="text-sm sm:text-[15px] text-[#5C564D] leading-relaxed mb-6"></p>
+
+      <div class="mb-6">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-[#141413] font-semibold mb-2.5">Key Highlights</p>
+        <ul id="modal-list" class="space-y-2 text-sm text-[#141413] list-[square] pl-4"></ul>
+      </div>
+
+      <div class="pt-4 border-t border-[#D6CEBF] flex flex-wrap items-center justify-between gap-4">
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        <a id="modal-inquire" href="#contact" class="font-mono text-xs font-semibold uppercase tracking-wider editorial-link shrink-0">
+          Discuss similar build &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sharp Flat Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3.5 bg-[#141413] text-[#F4EFE6] border-[1.5px] border-[#141413] shadow-[4px_4px_0px_#C84B31] font-mono text-xs uppercase tracking-wider">
+    Message sent &mdash; I will respond shortly.
+  </div>
+
+  <script>
+    const projects = [
+      {
+        index: '01',
+        id: 'handy-men',
+        title: 'The Handy Men',
+        category: 'systems',
+        categoryLabel: 'Systems & Docs',
+        summary: 'Complete SRE report specifying a mobile and web home-services marketplace with UML/Mermaid diagrams for a 3-member team.',
+        details: 'A comprehensive Software Requirements Engineering specification defining user flows, functional/non-functional requirements, architecture diagrams, and team delivery milestones for a local home-services platform.',
+        highlights: [
+          'Full SRE documentation for both mobile and web marketplace clients',
+          'Mermaid.js and UML diagrams mapping workflows and architecture',
+          'Coordinated delivery breakdown across a 3-member engineering team'
+        ],
+        tags: ['SRE', 'UML', 'Mermaid.js', '3-Member Team']
+      },
+      {
+        index: '02',
+        id: 'ai-fashion',
+        title: 'AI Modest Fashion Pipeline',
+        category: 'ai',
+        categoryLabel: 'Automation & AI',
+        summary: 'Mannequin-to-model AI workflow converting abaya and modest dress photos into realistic human shots while preserving fabric texture.',
+        details: 'Built for e-commerce apparel brands that need consistent, on-model product catalogs from studio mannequin photos without running expensive full photoshoots.',
+        highlights: [
+          'Preserves original fabric texture, weave, and true color accuracy',
+          'Tailored specifically for abayas, modest dresses, and ethnic wear',
+          'Repeatable structured prompting and post-processing pipeline'
+        ],
+        tags: ['AI Workflows', 'Mannequin-to-Model', 'E-Commerce']
+      },
+      {
+        index: '03',
+        id: 'youtube-automation',
+        title: 'Faceless YouTube Video Engine',
+        category: 'ai',
+        categoryLabel: 'Automation & AI',
+        summary: 'Automated Python pipeline combining Edge-TTS voiceovers, Faster-Whisper captioning, and YouTube Data API v3 uploads.',
+        details: 'Turns scripts into voiced, accurately subtitled short-form videos and handles automated scheduling and publishing directly via the YouTube Data API v3.',
+        highlights: [
+          'Natural voice synthesis powered by Edge-TTS',
+          'Timestamped subtitle generation via Faster-Whisper',
+          'Automated upload pipeline using YouTube Data API v3'
+        ],
+        tags: ['Python', 'Edge-TTS', 'Faster-Whisper', 'YouTube API v3']
+      },
+      {
+        index: '04',
+        id: 'student-reg',
+        title: 'Student Group Registration System',
+        category: 'web',
+        categoryLabel: 'Web & Apps',
+        summary: 'Custom web intake form with a locked 2025(S)-SE- roll-number prefix, duplicate prevention, and Google Apps Script + Sheets backend.',
+        details: 'A lightweight, zero-cost university registration portal enforcing strict student roll-number formatting and server-side duplicate checks directly inside Google Sheets.',
+        highlights: [
+          'Locked 2025(S)-SE- prefix validation in the form UI',
+          'Real-time duplicate prevention via Google Apps Script',
+          'Direct automated logging into structured Google Sheets'
+        ],
+        tags: ['Apps Script', 'Google Sheets', 'HTML/JS']
+      },
+      {
+        index: '05',
+        id: 'tcp-udp-chat',
+        title: 'Multi-Client TCP/UDP Chat App',
+        category: 'web',
+        categoryLabel: 'Web & Apps',
+        summary: 'Python and Tkinter desktop GUI supporting private chat, file/image sharing, and real-time audio and video calling.',
+        details: 'Combines reliable TCP sockets for private messaging and file transfers with low-latency UDP streams for live audio and video calls between multiple concurrent clients.',
+        highlights: [
+          'Multi-client socket server with private messaging rooms',
+          'Built-in file and image sharing across connected users',
+          'Real-time audio and video calling inside a Tkinter GUI'
+        ],
+        tags: ['Python', 'TCP/UDP Sockets', 'Tkinter', 'A/V Calling']
+      },
+      {
+        index: '06',
+        id: 'cpp-prolog',
+        title: 'C++ Inventory System & Prolog Drone Rules',
+        category: 'systems',
+        categoryLabel: 'Systems & Docs',
+        summary: 'No-STL C++ inventory manager using manual memory and fixed arrays, paired with a SWI-Prolog rule-based drone AI system.',
+        details: 'Two low-level computer science builds showcasing strict manual memory control in C++ without the Standard Template Library, alongside declarative logic reasoning in SWI-Prolog.',
+        highlights: [
+          'C++ inventory CRUD with fixed arrays, raw pointers, and zero STL',
+          'Manual memory management without standard container abstractions',
+          'SWI-Prolog rule-based drone AI engine (drone_rules.pl)'
+        ],
+        tags: ['C++ (No STL)', 'Manual Memory', 'SWI-Prolog']
+      }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+    const filterBtns = document.querySelectorAll('.filter-tab');
+    const modal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modalInquire = document.getElementById('modal-inquire');
+    let lastFocusedEl = null;
+    let activeProjectTitle = '';
+
+    function openModal(project) {
+      lastFocusedEl = document.activeElement;
+      activeProjectTitle = project.title;
+      document.getElementById('modal-index').textContent = project.index;
+      document.getElementById('modal-category').textContent = project.categoryLabel;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-description').textContent = project.details;
+      document.getElementById('modal-list').innerHTML = project.highlights
+        .map(h => `<li>${h}</li>`)
+        .join('');
+      document.getElementById('modal-tags').innerHTML = project.tags
+        .map(t => `<span class="px-2.5 py-1 border border-[#141413] bg-[#ECE5D8] font-mono text-[10px] uppercase tracking-wider text-[#141413]">${t}</span>`)
+        .join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeModalBtn.focus();
+    }
+
+    function closeModal(restoreFocus = true) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map((p, i) => `
+        <article
+          class="card-hard p-6 sm:p-8 cursor-pointer flex flex-col justify-between ${i % 2 === 1 ? 'project-card-stagger' : ''}"
+          data-project-id="${p.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Open details for ${p.title}"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4 border-b border-[#D6CEBF] pb-4 mb-5">
+              <span class="font-serif italic text-4xl sm:text-5xl leading-none text-[#C84B31]">${p.index}</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C564D] pt-1">${p.categoryLabel}</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-[1.7rem] font-semibold text-[#141413] leading-snug mb-3">
+              ${p.title}
+            </h3>
+
+            <p class="text-sm text-[#5C564D] leading-relaxed mb-6">
+              ${p.summary}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-[#D6CEBF] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map(t => `<span class="px-2 py-0.5 border border-[#141413] font-mono text-[10px] uppercase tracking-wider text-[#141413]">${t}</span>`).join('')}
+            </div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C84B31] shrink-0">
+              Inspect &rarr;
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-project-id]').forEach(card => {
+        const trigger = () => {
+          const project = projects.find(x => x.id === card.dataset.projectId);
+          if (project) openModal(project);
+        };
+        card.addEventListener('click', trigger);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => closeModal());
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    modalInquire.addEventListener('click', () => {
+      closeModal(false);
+      const messageEl = document.getElementById('message');
+      if (activeProjectTitle && !messageEl.value.trim()) {
+        messageEl.value = `Hi Burhan, I'm interested in a project similar to ${activeProjectTitle}. `;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // shortcut: FormSubmit AJAX uses raw email until user swaps in the activation token emailed on first submission
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/burhanbutt385@gmail.com';
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formStatus = document.getElementById('form-status');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message, isError = false) {
+      toast.textContent = message;
+      toast.classList.toggle('toast-error', isError);
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    function setFormStatus(message, isError = false) {
+      formStatus.textContent = message;
+      formStatus.classList.remove('hidden', 'text-[#141413]', 'text-[#C84B31]');
+      formStatus.classList.add(isError ? 'text-[#C84B31]' : 'text-[#141413]');
+    }
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const messageVal = document.getElementById('message').value.trim();
+      if (!nameVal || !emailVal || !messageVal) {
+        setFormStatus('Please fill in your name, email, and project brief.', true);
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        setFormStatus('Form delivery activates once hosted online. Email burhanbutt385@gmail.com directly for now.', true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formStatus.classList.add('hidden');
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(contactForm)
+        });
+        const data = await res.json().catch(() => ({}));
+        const ok = res.ok && (data.success === true || data.success === 'true');
+        if (!ok) {
+          throw new Error(data.message || 'Submission failed');
+        }
+        contactForm.reset();
+        setFormStatus('Message sent — I will respond shortly.');
+        showToast('Message sent — I will respond shortly.');
+      } catch (err) {
+        setFormStatus('Could not send right now. Please email burhanbutt385@gmail.com or message on WhatsApp.', true);
+        showToast('Send failed — please use email or WhatsApp.', true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Message &rarr;';
+      }
+    });
+
+    const currentYear = String(new Date().getFullYear());
+    document.getElementById('year').textContent = currentYear;
+    document.getElementById('hero-year').textContent = currentYear;
+    renderProjects('all');
+  </script>
+</body>
+</html>
